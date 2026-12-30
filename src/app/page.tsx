@@ -89,7 +89,10 @@ export default function Home() {
           <div className="wide">
             <h2>Bring me the one that must not go wrong.</h2>
             <Letter />
-            <p className="direct"><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a></p>
+            <ul className="direct">
+              <li><span>Email</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><span>LinkedIn</span> <a href={site.linkedin}>{site.linkedin.replace("https://www.linkedin.com/", "")}</a></li>
+            </ul>
           </div>
         </section>
       </main>

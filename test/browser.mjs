@@ -33,6 +33,7 @@ try {
       await p.js("(() => { const i = document.querySelector('.line input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, 'a shop, 8 screens'); i.dispatchEvent(new Event('input', { bubbles: true })); })()");
       await p.until("document.querySelector('.letter').textContent.includes('What it is: a shop, 8 screens.')"); const mail = new URL(await p.js("document.querySelector('.letter a.big').href")); assert.equal(mail.protocol + mail.pathname, "mailto:avinash.leader1@gmail.com"); assert.match(mail.searchParams.get("body"), /What it is: a shop, 8 screens\.\r\n/);
       assert.deepEqual(await p.js("[...document.querySelectorAll('.direct a')].map((a) => a.href)"), ["mailto:avinash.leader1@gmail.com", "https://www.linkedin.com/in/avinaashdhumal"]);
+      assert.equal(await p.js("(([a, b]) => b.top >= a.bottom)([...document.querySelectorAll('.direct a')].map((a) => a.getBoundingClientRect()))"), true, "email and LinkedIn stand on rows of their own");
       await p.click("Copy it"); await p.until("/Copied|selected/.test(document.querySelector('.told').textContent)");
       await p.js("scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })"); await wait(300);
       assert.equal(await p.js("document.querySelector('.view').getBoundingClientRect().bottom <= document.querySelector('.jobs').getBoundingClientRect().top + 1"), true, "the scene ends where the next part begins"); await clean(p, "end of home");
