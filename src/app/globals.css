@@ -1,9 +1,15 @@
 /* Two pencils. Blue is what the software found or did. Red is what a person has to look at. Nothing else is blue or red. */
+/* Stands in until Mona Sans has arrived, just as wide, so that nothing jumps. The numbers are measured: Mona Sans against Arial at each width the site uses. */
+@font-face { font-family: Meanwhile; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600 900; font-stretch: 75% 80%; size-adjust: 76.2%; ascent-override: 143.0%; descent-override: 42.0%; line-gap-override: 0%; }
+@font-face { font-family: Meanwhile; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600 900; font-stretch: 81% 86%; size-adjust: 82.4%; ascent-override: 132.3%; descent-override: 38.8%; line-gap-override: 0%; }
+@font-face { font-family: Meanwhile; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600 900; font-stretch: 87% 94%; size-adjust: 88.4%; ascent-override: 123.3%; descent-override: 36.2%; line-gap-override: 0%; }
+@font-face { font-family: Meanwhile; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 600 900; font-stretch: 95% 125%; size-adjust: 100.6%; ascent-override: 108.3%; descent-override: 31.8%; line-gap-override: 0%; }
+@font-face { font-family: Meanwhile; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); font-weight: 200 599; font-stretch: 75% 125%; size-adjust: 103.1%; ascent-override: 105.7%; descent-override: 31.0%; line-gap-override: 0%; }
 :root {
   --ink: #14181f; --soft: #4a5361; --line: #c3ccd6; --edge: #8d99a6; --desk: #e4e9ee; --sheet: #fff;
   --blue: #1c4bd6; --red: #c4241a; --red-wash: #fdeeec; --blue-wash: #e6edff;
   --mat: #0b4a3b; --mint: #dcf3e8;
-  --font: var(--mona), "Helvetica Neue", "Segoe UI", sans-serif; --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font: var(--mona), Meanwhile, "Helvetica Neue", "Segoe UI", sans-serif; --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --out: cubic-bezier(0.16, 1, 0.3, 1); --side: clamp(1rem, 4vw, 3rem); --over: 6rem;
   --lift: 0 1px 1px #14181f1f, 0 18px 40px -22px #14181f80;
 }
@@ -45,7 +51,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(4rem, 9vw, 8rem); padding: clamp(3.5rem, 7vw, 6rem) 0; }
 .notes h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-stretch: 80%; line-height: 1; } .notes p { color: #dcebe4; margin-top: 0.9rem; }
 /* On narrow screens the name stands on one line and the three samples together on the next. */
-@media (max-width: 48rem) { .sitebar .made { margin-left: auto; margin-right: 0; } .sitebar::after { content: ""; flex-basis: 100%; order: 1; } .sitebar a:not(.me) { order: 2; } }
+@media (max-width: 56rem) { .sitebar { gap: 0 1.1rem; } .sitebar .made { margin-left: auto; margin-right: 0; } .sitebar::after { content: ""; flex-basis: 100%; order: 1; } .sitebar a:not(.me) { order: 2; } } @media (max-width: 26rem) { .sitebar { gap: 0 0.8rem; } .sitebar a:not(.me) { font-size: 0.875rem; } }
 /* The page lies on a green mat. Whatever stands on it is light, and the work itself overlaps its lower edge. */
 .sitebar, main > :is(.intro, .tools, .verdict), .notes { background: var(--mat); color: #fff; box-shadow: 0 0 0 100vmax var(--mat); clip-path: inset(0 -100vmax); --focus: #fff; }
 /* One pixel over each other, or a thin line shows between them. */
@@ -113,4 +119,27 @@ details pre { max-height: 20rem; overflow: auto; background: var(--ink); color: 
 .own > div { display: grid; gap: 0.75rem; align-content: start; justify-items: start; min-width: 0; } .own > div > p { color: var(--soft); overflow-wrap: anywhere; }
 .own textarea { resize: vertical; font-size: 1.0625rem; padding: 1rem 1.1rem; min-height: 8rem; background: var(--ink); color: #fff; border: 0; } .own .field { font-weight: 600; font-size: 0.9375rem; } .own .rows { background: #fff; margin-top: 0.5rem; }
 @media (max-width: 48rem) { .attacks li, .own { grid-template-columns: minmax(0, 1fr); } }
+.lost { max-width: none; min-height: 100svh; padding: 1.5rem var(--side) 4rem; display: grid; align-content: space-between; gap: 2rem; background: var(--red); color: #fff; --focus: #fff; } .lost h1 { font-size: clamp(3.5rem, 15vw, 14rem); line-height: 0.86; } .lost p { font-size: 1.375rem; max-width: 34rem; } .lost .me { font-size: 1.1875rem; text-decoration: none; }
+
+/* Agent gate */
+.lane { position: relative; container-type: inline-size; height: clamp(12rem, 24vw, 17rem); margin: calc(var(--over) * -1) 0 clamp(2rem, 4vw, 3.5rem); background: var(--sheet); box-shadow: 0 40px 60px -40px #0b1f19c0; overflow: hidden; animation: land 800ms var(--out); }
+.lane > b { position: absolute; bottom: 1rem; left: 1.25rem; font-size: clamp(1.125rem, 2vw, 1.75rem); font-weight: 720; font-stretch: 82%; } .lane > b:nth-of-type(2) { left: auto; right: 1.25rem; }
+.posts { position: absolute; inset: 0 auto 0 50%; display: flex; gap: clamp(5px, 1cqw, 12px); translate: -50%; }
+.posts i { width: clamp(6px, 1.1cqw, 13px); height: 100%; background: var(--mat); transition: transform 600ms var(--out), background-color 200ms; } .posts i.gone { transform: translateY(-92%); background: var(--edge); } .posts i.hit { background: var(--ink); animation: shake 380ms 420ms; }
+@keyframes shake { 25% { translate: 7px; } 60% { translate: -4px; } }
+.call { position: absolute; left: 50cqw; top: 38%; width: max-content; min-width: 7.5rem; padding: 0.7rem 0.9rem 0.8rem; margin: -2.4rem 0 0 -4.2rem; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink), 0 18px 26px -16px #14181fa0; font-size: clamp(1.25rem, 2.4cqw, 1.75rem); line-height: 1.05; font-weight: 740; font-stretch: 82%; } .call em { display: block; margin-bottom: 0.3rem; font: 400 0.75rem/1.2 var(--code); }
+.call.idle { transform: translateX(max(-34cqw, 5.2rem - 50cqw)) rotate(-2deg); }
+.call[data-kind="done"] { background: var(--blue); color: #fff; box-shadow: 0 18px 26px -16px #1c4bd6; transform: translateX(min(33cqw, 50cqw - 5rem)) rotate(1.5deg); animation: through 900ms cubic-bezier(0.5, 0, 0.2, 1); }
+.call[data-kind="harm"] { background: var(--red); color: #fff; box-shadow: 0 18px 26px -16px #c4241a; transform: translateX(min(33cqw, 50cqw - 5rem)) rotate(-3deg) scale(1.08); animation: through 700ms cubic-bezier(0.6, 0, 0.3, 1); }
+.call[data-kind="refused"] { transform: translate(max(-29cqw, 5.6rem - 50cqw), 1rem) rotate(-9deg); animation: thrown 900ms cubic-bezier(0.4, 0, 0.3, 1); }
+.call[data-kind="asks"] { background: var(--red); color: #fff; box-shadow: 0 18px 26px -16px #c4241a; transform: rotate(-1.5deg); animation: held-up 800ms var(--out); }
+@keyframes through { from { transform: translateX(-40cqw) rotate(-3deg); background: #fff; color: var(--ink); } 55% { background: #fff; color: var(--ink); } } .call[data-mara="true"] { animation-name: let-in; } @keyframes let-in { from { transform: none; } }
+@keyframes thrown { from { transform: translateX(-40cqw) rotate(-2deg); } 48% { transform: translateX(-9cqw) rotate(2deg); } 62% { transform: translate(-13cqw, -1.5rem) rotate(-14deg); } } @keyframes held-up { from { transform: translateX(-40cqw) rotate(-3deg); background: #fff; color: var(--ink); } 60% { background: #fff; color: var(--ink); } }
+.choices button.now { box-shadow: inset 0 0 0 2px var(--red); }
+.write { display: grid; gap: 0.7rem; justify-items: start; margin-top: 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--edge); } .write > p { width: 100%; } .write h3 { font-size: 1.1875rem; } .write textarea { background: var(--ink); color: #fff; border: 0; resize: vertical; padding: 0.8rem 0.95rem; }
+.tip { font-size: 1.1875rem; line-height: 1.3; font-weight: 640; font-stretch: 92%; }
+.mara { --focus: #fff; display: grid; gap: 0.9rem; padding: 1.15rem 1.2rem; margin-bottom: 0.75rem; background: var(--red); color: #fff; box-shadow: 0 26px 34px -26px #3a0500c0; animation: slip 420ms var(--out); } .mara p { font-size: 1.1875rem; line-height: 1.3; font-weight: 600; font-stretch: 92%; } .mara button { border: 0; background: #fff; color: var(--ink); font-weight: 680; }
+.calls { display: grid; gap: 0.75rem; } .calls li { display: grid; justify-items: start; gap: 0.35rem; min-width: 0; padding: 1rem 1.1rem 0.5rem; background: var(--sheet); animation: slip 420ms var(--out); } .calls li > p:not(.out) { color: var(--soft); } .calls code { overflow-wrap: anywhere; } .calls details { width: 100%; } .calls .out { font-size: 1.0625rem; } .calls .refused .out { background: var(--ink); } .calls .asks .out { background: var(--red); }
+.switches { display: grid; } .panel .switches label { display: flex; align-items: start; gap: 0.8rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); cursor: pointer; } .switches input { flex: none; margin-top: 0.2rem; } .switches span { color: var(--soft); font-size: 0.9375rem; line-height: 1.4; } .switches b { display: block; color: var(--ink); font-size: 1.0625rem; font-weight: 680; font-stretch: 92%; } .switches label:not(:has(:checked)) b { text-decoration: line-through; text-decoration-thickness: 2px; } .switches + .switches label { border: 0; } .switches + .switches b { text-decoration: none !important; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }

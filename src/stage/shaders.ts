@@ -32,7 +32,7 @@ void read(float figure, out vec3 at, out mat3 way, out float size, out vec4 look
     at = here.xyz + (side * a.x + up * a.y) * max(loose, .02) + up * swing * .12 * loose * c.w;
     if (loose == 0.) at = here.xyz + up * a.y;
     way = mat3(side, up, -ahead) * way * around(seed.xyz - .5, loose * loose * c.w * (seed.w * 5. + time * (.35 + seed.x * .5)));
-    size *= smoothstep(0., .05, t) * (1. - smoothstep(.95, 1., t));
+    size *= max(look.w, smoothstep(0., .05, t) * (1. - smoothstep(.95, 1., t)));
   }
 }
 void main() {

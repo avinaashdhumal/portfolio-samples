@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { Ld, crumbs, page } from "@/seo";
 import { Top } from "@/parts/top";
 import { Attacks } from "./attacks";
 
-export const metadata: Metadata = { title: "Can Ben read Anna’s invoices?", description: "Five holes that are common in quickly built apps, attacked for real in a Postgres database that runs in your browser." };
+export const metadata = page({ path: "/data-access", title: "Data access test: can Ben read Anna’s invoices?", description: "Five holes that are common in quickly built apps, attacked for real in a Postgres database that runs in your browser." });
 
 export default function Page() {
   return (
     <>
       <a className="skip" href="#result">Go to the result</a>
+      <Ld data={crumbs("Data access test", "/data-access")} />
       <Top here="data-access" />
       <main>
         <section className="intro">

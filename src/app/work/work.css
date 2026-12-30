@@ -1,0 +1,15 @@
+/* The work page: papers on the desk, then the years on the mat. */
+.works { position: relative; margin-top: calc(var(--over) * -0.6); display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); } .book > .intro { padding-bottom: calc(var(--over) + 1.5rem); }
+.works article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(1.4rem, 5vw, 4.5rem); background: var(--sheet); box-shadow: 0 30px 44px -36px #0b1f19c0; scroll-margin-top: 1rem; }
+.works article:nth-child(even) .drawing { order: 1; } .works article:nth-child(even) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.works h2 { font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: 0.92; font-weight: 760; font-stretch: 76%; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.works article > div > p { max-width: 38rem; margin-top: 0.9rem; font-size: 1.125rem; } .works article > div > .kind { margin-top: 0.7rem; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.15; font-weight: 660; font-stretch: 88%; }
+.works h3 { margin-top: 1.5rem; font-size: 1.125rem; } .works ul { max-width: 38rem; } .works ul li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); color: var(--soft); } .works article > div > :is(.with, .whose) { font-size: 0.9375rem; color: var(--soft); } .works article > div > .with { font-weight: 620; color: var(--ink); } .works article > div > .whose { margin-top: 0.2rem; }
+.years, .toolbox { padding-top: clamp(4rem, 9vw, 8rem); } .book :is(.years, .toolbox) > h2 { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 0.95; font-weight: 760; font-stretch: 78%; }
+.years ol, .toolbox dl { margin-top: clamp(1.5rem, 3.5vw, 3rem); border-top: 3px solid var(--ink); }
+.years li, .toolbox dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 0.4rem clamp(1.5rem, 5vw, 5rem); align-items: baseline; padding: clamp(1.1rem, 2vw, 1.75rem) 0; border-bottom: 1px solid var(--edge); }
+.years b, .toolbox dt { font-size: clamp(1.75rem, 3.6vw, 3.25rem); line-height: 1; font-weight: 740; font-stretch: 78%; } .years h3 { font-size: 1.3125rem; line-height: 1.2; font-stretch: 90%; } .years li p { margin-top: 0.35rem; color: var(--soft); max-width: 40rem; } .toolbox dd { font-size: 1.125rem; color: var(--soft); }
+@media (max-width: 56rem) { .works article, .works article:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .works article:nth-child(even) .drawing { order: 0; } .works .drawing { max-width: 24rem; } }
+@media (max-width: 40rem) { .years li, .toolbox dl > div { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone or a computer, each drawing begins when it comes into view. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .works article { animation: come linear backwards; animation-timeline: view(); animation-range: entry 0% entry 55%; } @keyframes come { from { transform: translateY(5rem) rotate(1.4deg); } } } }

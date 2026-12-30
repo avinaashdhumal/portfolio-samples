@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "npm run sample && next dev",
-    "sample": "node samples/invoice-reader/build.mjs",
+    "sample": "node --env-file-if-exists=.env.local samples/invoice-reader/build.mjs",
     "build": "npm run sample && next build",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\" \"samples/invoice-reader/test/*.test.mjs\"",

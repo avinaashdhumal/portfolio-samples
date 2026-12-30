@@ -4,15 +4,15 @@
      place   xyz, size (height of the sheet). On a track: the distance from it
      turn    a quaternion. On a track: relative to the direction of travel
      travel  track or -1, moment 0..1, speed, how much it flutters
-     look    tone (0 paper, 1 red: a person has to look, 2 blue: the software has dealt with it), print, bend, 0 */
-export const FIGURES = ["river", "invoice", "route", "wall", "stack"] as const;
+     look    tone (0 paper, 1 red: a person has to look, 2 blue: the software has dealt with it), print, bend, 1 on a closed track */
+export const FIGURES = ["river", "invoice", "route", "wall", "knot", "stack", "layers"] as const;
 export const TEXELS = 4, STOPS = 64;
 export const PRINT = { invoice: 0, letter: 1, form: 2, list: 3, question: 4, blank: 5 } as const;
 const PAPER = 0, RED = 1, BLUE = 2;
 
 type V = [number, number, number];
 type Q = [number, number, number, number];
-export type Sheet = { at: V; turn: Q; size: number; tone: number; print: number; bend: number; flutter: number; track: number; moment: number; speed: number };
+export type Sheet = { at: V; turn: Q; size: number; tone: number; print: number; bend: number; flutter: number; track: number; moment: number; speed: number; closed: boolean };
 type Random = () => number;
 
 /** Turned around x, then y, then z. For a sheet that lies flat, y is the turn on the table. */
@@ -20,7 +20,7 @@ export function turn(x: number, y = 0, z = 0): Q {
   const [a, b, c, d, e, f] = [Math.sin(x / 2), Math.cos(x / 2), Math.sin(y / 2), Math.cos(y / 2), Math.sin(z / 2), Math.cos(z / 2)];
   return [a * d * f - b * c * e, b * c * f + a * d * e, b * d * e - a * c * f, b * d * f + a * c * e];
 }
-const sheet = (s: Partial<Sheet>): Sheet => ({ at: [0, 0, 0], turn: [0, 0, 0, 1], size: 0.5, tone: PAPER, print: PRINT.letter, bend: 0, flutter: 0, track: -1, moment: 0, speed: 0, ...s });
+const sheet = (s: Partial<Sheet>): Sheet => ({ at: [0, 0, 0], turn: [0, 0, 0, 1], size: 0.5, tone: PAPER, print: PRINT.letter, bend: 0, flutter: 0, track: -1, moment: 0, speed: 0, closed: false, ...s });
 const FLAT = -Math.PI / 2;
 
 /** A smooth line through the points, as STOPS places at equal distances. The fourth number says how loose the sheets are there. */
@@ -51,7 +51,12 @@ export const TRACKS = [
   track([[0.4, 0, 0, 0], [1.2, 0, 0.1, 0], [2, 0, 0.8, 0], [2.6, 0.35, 1.8, 0], [2.9, 0.8, 2.5, 0]]),
   /* 5 to 9: through each hole of the wall, towards the reader. */
   ...WALL.holes.map(([x, y], i) => { const [a, b] = cell(x, y); return track([[a * 0.5 + 1, b * 0.4, -5, 0.5], [a, b, -1.6, 0.1], [a, b, 0, 0], [a * 1.05, b, 1.4, 0.1], [a * 1.3 - 0.4, b * 1.1 - 0.5 - i * 0.12, 4.6, 0.5]]); }),
+  /* 10: the endless loop of an assistant, a knot that never ends. */
+  track(Array.from({ length: 121 }, (_, i) => { const a = (i / 120) * Math.PI * 2, r = 2.15 + 0.92 * Math.cos(3 * a); return [r * Math.cos(2 * a), r * Math.sin(2 * a), 1.15 * Math.sin(3 * a), 0.16]; })),
+  /* 11 to 14: up and down between the screen and the database. */
+  ...[[-1.55, 0.95], [1.55, 0.95], [-1.55, -0.95], [1.55, -0.95]].map(([x, z], i) => track(i % 2 ? [[x!, 2.7, z!, 0], [x!, 0, z!, 0], [x!, -2.6, z!, 0]] : [[x!, -2.6, z!, 0], [x!, 0, z!, 0], [x!, 2.7, z!, 0]])),
 ];
+const KNOT = 10, LIFTS = [11, 12, 13, 14];
 
 const ROUTE = [2, 3, 4].flatMap((t) => TRACKS[t]!);
 const prints = [PRINT.letter, PRINT.form, PRINT.list, PRINT.letter, PRINT.invoice, PRINT.form];
@@ -97,6 +102,22 @@ const make: Record<(typeof FIGURES)[number], (n: number, r: Random) => Sheet[]> 
     return out;
   },
   stack: (n, r) => [...pile(Math.min(n - 1, 420), [0, -2.1, 0], 4.3, 0.0088, r, { print: PRINT.invoice, tone: PAPER }), sheet({ at: [0.1, 1.66, 0.1], turn: turn(FLAT + 0.03, 0.11, 0), size: 4.3, print: PRINT.list, bend: 0.1 })],
+  /* What an assistant wants to do goes round and round. The question for a person stands in the middle. */
+  knot: (n, r) => [
+    sheet({ at: [0, 0, 0.3], turn: turn(-0.05, -0.12, 0.05), size: 2.05, print: PRINT.question, tone: RED, bend: 0.4, flutter: 0.2 }),
+    ...Array.from({ length: Math.min(n - 1, 760) }, (_, i, all = Math.min(n - 1, 760)) => { const lane = (i % 3) - 1; return sheet({ track: KNOT, closed: true, moment: i / all, speed: 0.011, at: [lane * 1.6, 0, 0], turn: turn(FLAT + 0.5, Math.PI, 0), size: 0.52, print: any(r), bend: 0.5, flutter: 0.25, tone: i % 13 === 0 ? BLUE : PAPER }); }),
+  ],
+  /* The screen on top, the parts of the server below it, and the full shelves of the database at the bottom. */
+  layers: (_, r) => {
+    const plate = (y: number, hole: (x: number, z: number) => boolean, tone: (i: number) => number) => Array.from({ length: 63 }, (_, i) => [(i % 9) - 4, Math.floor(i / 9) - 3] as const).filter(([x, z]) => !hole(x, z)).map(([x, z], i) => sheet({ at: [x * 0.52, y + (r() - 0.5) * 0.02, z * 0.68], turn: turn(FLAT, (r() - 0.5) * 0.05, 0), size: 0.64, print: any(r), tone: tone(i) }));
+    const shaft = (x: number, z: number) => Math.abs(x) === 3 && (z === 1 || z === -1 || z === 2 || z === -2);
+    return [
+      sheet({ at: [0, 2.6, 0.1], turn: turn(-0.42, 0, 0), size: 2.2, print: PRINT.form, bend: 0.12 }),
+      ...plate(1.25, shaft, (i) => (i % 11 === 0 ? BLUE : PAPER)), ...plate(-0.35, shaft, () => PAPER),
+      ...[-1.56, -0.52, 0.52, 1.56].flatMap((x) => [-0.95, 0.35, 1.65].flatMap((z) => pile(34, [x, -2.75, z - 0.35], 1.22, 0.02, r, { print: PRINT.list }))),
+      ...LIFTS.flatMap((t) => Array.from({ length: 9 }, (_, i) => sheet({ track: t, moment: i / 9, speed: 0.06, turn: turn(0, 0, 0), size: 0.5, print: PRINT.list, tone: BLUE }))),
+    ];
+  },
 };
 
 /** All figures as one block of numbers, FIGURES.length * TEXELS rows of `count` sheets. Unused sheets hide inside used ones. */
@@ -106,7 +127,7 @@ export function figureData(count: number, random: Random): Float32Array {
     const used = make[name](count, random).slice(0, count);
     for (let i = 0; i < count; i++) {
       const s = used[i] ?? { ...used[1 + (i % (used.length - 1))]!, size: 0 };
-      [[...s.at, s.size], s.turn, [s.track, s.moment, s.speed, s.flutter], [s.tone, s.print, s.bend, 0]].forEach((texel, t) => out.set(texel, ((f * TEXELS + t) * count + i) * 4));
+      [[...s.at, s.size], s.turn, [s.track, s.moment, s.speed, s.flutter], [s.tone, s.print, s.bend, +s.closed]].forEach((texel, t) => out.set(texel, ((f * TEXELS + t) * count + i) * 4));
     }
   });
   return out;

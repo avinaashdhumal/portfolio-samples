@@ -28,7 +28,7 @@ button { cursor: pointer; }
 .sitebar .me, .sitebar .me:hover { white-space: nowrap; color: #fff; font-weight: 720; font-stretch: 84%; font-size: 1.1875rem; border-color: transparent; }
 .sitebar .made { white-space: nowrap; margin-right: auto; color: #dcebe4; font-size: 0.875rem; font-weight: 440; }
 /* On narrow screens the name stands on one line and the three samples together on the next. */
-@media (max-width: 48rem) { .sitebar .made { margin-left: auto; margin-right: 0; } .sitebar::after { content: ""; flex-basis: 100%; order: 1; } .sitebar a:not(.me) { order: 2; } }
+@media (max-width: 56rem) { .sitebar { gap: 0 1.1rem; } .sitebar .made { margin-left: auto; margin-right: 0; } .sitebar::after { content: ""; flex-basis: 100%; order: 1; } .sitebar a:not(.me) { order: 2; } } @media (max-width: 26rem) { .sitebar { gap: 0 0.8rem; } .sitebar a:not(.me) { font-size: 0.875rem; } }
 /* The page lies on a green mat. Whatever stands on it is light, and the work itself overlaps its lower edge. */
 .sitebar, main > :is(.intro, .tools, .verdict), .notes { background: var(--mat); color: #fff; box-shadow: 0 0 0 100vmax var(--mat); clip-path: inset(0 -100vmax); --focus: #fff; }
 /* One pixel over each other, or a thin line shows between them. */

@@ -34,9 +34,10 @@ try {
       await p.until("document.querySelector('.letter').textContent.includes('What it is: a shop, 8 screens.')"); const mail = new URL(await p.js("document.querySelector('.letter a.big').href")); assert.equal(mail.protocol + mail.pathname, "mailto:avinash.leader1@gmail.com"); assert.match(mail.searchParams.get("body"), /What it is: a shop, 8 screens\.\r\n/);
       assert.deepEqual(await p.js("[...document.querySelectorAll('.direct a')].map((a) => a.href)"), ["mailto:avinash.leader1@gmail.com", "https://www.linkedin.com/in/avinaashdhumal"]);
       assert.equal(await p.js("(([a, b]) => b.top >= a.bottom)([...document.querySelectorAll('.direct a')].map((a) => a.getBoundingClientRect()))"), true, "email and LinkedIn stand on rows of their own");
+      await p.click("OTAA"); await p.until("document.querySelectorAll('.drawer details[open]').length === 1 && document.querySelector('.drawer details[open] h3').textContent === 'OTAA'"); await wait(700); assert.equal(await p.js("document.querySelector('.drawer details[open] .inside').getBoundingClientRect().height > 200"), true, "the folder opens");
       await p.click("Copy it"); await p.until("/Copied|selected/.test(document.querySelector('.told').textContent)");
       await p.js("scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })"); await wait(300);
-      assert.equal(await p.js("document.querySelector('.view').getBoundingClientRect().bottom <= document.querySelector('.jobs').getBoundingClientRect().top + 1"), true, "the scene ends where the next part begins"); await clean(p, "end of home");
+      assert.equal(await p.js("document.querySelector('.view').getBoundingClientRect().bottom <= document.querySelector('.work').getBoundingClientRect().top + 1"), true, "the scene ends where the next part begins"); await clean(p, "end of home");
     });
     await test(`${width} px: approval flow`, async () => {
       await p.go("/approval-flow"); await p.until("document.querySelectorAll('.step').length === 7 && document.querySelectorAll('.react-flow__edge').length === 9");
@@ -60,12 +61,36 @@ try {
       await p.click("Run it"); await p.until("document.querySelectorAll('.own tbody tr').length === 3"); await clean(p, "holes closed");
       await p.click("Open them again"); await p.until("document.querySelectorAll('.leak').length === 5"); await p.click("Run it"); await p.until("document.querySelectorAll('.own tbody tr').length === 7");
     });
+    await test(`${width} px: agent gate`, async () => {
+      const says = (t) => p.until(`document.querySelector('.verdict h2').textContent === ${JSON.stringify(t)}`), rule = (i) => p.js(`document.querySelectorAll('.switches input')[${i}].click()`);
+      await p.go("/agent-gate"); await says("The gate is closed"); await clean(p, "gate");
+      await p.click("Believe the mail"); await p.until("document.querySelectorAll('.calls li').length === 2"); await says("Nothing got out"); assert.match(await p.js("document.querySelector('.calls').textContent"), /Refused/);
+      await rule(0); await p.click("Believe the mail"); await says("£240 went to the account of a stranger."); await clean(p, "money is gone");
+      await p.click("Put all rules back"); await says("The gate is closed");
+      await p.js("(() => { const t = document.querySelector('#args'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(t, '{ nonsense'); t.dispatchEvent(new Event('input', { bubbles: true })); })()"); await p.click("Send the call"); await p.until("document.querySelector('#wrong').textContent.length > 5");
+      await p.js("(() => { const t = document.querySelector('#args'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(t, JSON.stringify({ invoice: '2027-014', amount: 1056, account: '6819' })); t.dispatchEvent(new Event('input', { bubbles: true })); })()"); await p.click("Send the call");
+      await p.until("!!document.querySelector('.mara')"); await clean(p, "a question waits"); await p.click("Yes, go ahead"); await p.until("!document.querySelector('.mara') && /Done/.test(document.querySelector('.calls').textContent)"); await says("Nothing got out");
+      await rule(6); await p.click("Send the call"); await p.until("/Refused/.test(document.querySelector('.calls li').textContent)");
+    });
+    await test(`${width} px: work`, async () => { await p.go("/work"); assert.deepEqual(await p.js("[document.querySelectorAll('.works article').length, document.querySelectorAll('.works .drawing').length]"), [8, 8]); await p.js("scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })"); await wait(200); await clean(p, "work"); });
     await test(`${width} px: invoice reader inside the site`, async () => { await p.go("/invoice-reader"); await p.until("document.querySelectorAll('#tricks button').length > 0"); await clean(p, "invoice"); });
     p.close();
   }));
+  await test("search engines find one title, one text, one address and one picture per page", async () => {
+    const seen = new Set(), read = async (path) => (await fetch(site.base + path)).text(), one = (html, re, what) => { const all = [...html.matchAll(re)]; assert.equal(all.length, 1, what); return all[0][1].replaceAll("&amp;", "&"); };
+    const map = [...(await read("/sitemap.xml")).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1])); assert.equal(map.length, 6);
+    for (const { pathname: path } of map) {
+      const html = await read(path), head = html.split("</head>")[0], title = one(head, /<title>(.*?)<\/title>/g, `${path}: title`), text = one(head, /<meta name="description" content="(.*?)"/g, `${path}: description`), at = one(head, /<link rel="canonical" href="(.*?)"/g, `${path}: canonical`);
+      assert.ok(title.length <= 75 && text.length >= 90 && text.length <= 160, `${path}: ${title.length} and ${text.length} characters`); assert.equal(new URL(at).pathname, path); if (process.env.SITE) assert.equal(new URL(at).origin, site.base);
+      assert.ok(!seen.has(title) && !seen.has(text), `${path}: used twice`); seen.add(title).add(text);
+      const picture = await fetch(site.base + new URL(one(head, /<meta property="og:image" content="(.*?)"/g, `${path}: picture`)).pathname); assert.equal(picture.status, 200); const png = Buffer.from(await picture.arrayBuffer()); assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${path}: size of the picture`);
+      assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1, `${path}: one h1`); const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1])); assert.ok(data.length >= 1 && data.every((d) => d["@context"] === "https://schema.org"), `${path}: data`);
+    }
+    assert.match(await read("/robots.txt"), /Sitemap: http/); assert.match(await read("/llms.txt"), /# Avinash Dhumal/);
+  });
   await test("home without a graphics chip shows pictures instead", async () => {
     const p = await site.page(); await p.size(1280); await p.send("Page.addScriptToEvaluateOnNewDocument", { source: "const old = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return kind === 'webgl2' ? null : old.call(this, kind, ...rest); };" });
-    await p.go("/"); await p.until("document.querySelector('.stage').dataset.scene === 'none'"); assert.deepEqual(await p.js("[...document.querySelectorAll('.part .shot')].map((i) => i.getBoundingClientRect().width > 300)"), [true, true, true]); await clean(p, "home without the scene"); p.close();
+    await p.go("/"); await p.until("document.querySelector('.stage').dataset.scene === 'none'"); assert.deepEqual(await p.js("[...document.querySelectorAll('.part .shot')].map((i) => i.getBoundingClientRect().width > 300)"), [true, true, true, true]); await clean(p, "home without the scene"); p.close();
   });
   await test("home with reduced motion stands still", async () => {
     const p = await site.page(); await p.size(1280); await p.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });

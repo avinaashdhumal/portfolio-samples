@@ -7,7 +7,7 @@
 .front .me { font-size: 1.1875rem; } .front nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); font-size: 0.9375rem; font-weight: 560; }
 .front nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; } .front .cta { background: #fff; color: var(--ink); padding: 0 1.1rem; border-radius: 4px; font-weight: 660; } .front .cta:hover { background: var(--mint); text-decoration: none; }
 /* Over the scene the menu has no ground of its own. It gets one when the first plain part arrives below it. */
-@supports (timeline-scope: --jobs) { body { timeline-scope: --jobs; } .jobs { view-timeline: --jobs; } .front::before { animation: lid linear both; animation-timeline: --jobs; animation-range: entry 0% entry 90%; } @keyframes lid { from { transform: translateY(-101%); } to { transform: none; } } }
+@supports (timeline-scope: --jobs) { body { timeline-scope: --jobs; } .work { view-timeline: --jobs; } .front::before { animation: lid linear both; animation-timeline: --jobs; animation-range: entry 0% entry 90%; } @keyframes lid { from { transform: translateY(-101%); } to { transform: none; } } }
 .big { display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0.6rem 1.6rem; border: 0; border-radius: 4px; background: #fff; color: var(--ink); font-size: 1.0625rem; font-weight: 680; text-decoration: none; transition: transform 260ms var(--out), box-shadow 260ms var(--out); }
 .big:hover { transform: translateY(-3px) rotate(-0.6deg); box-shadow: 0 14px 24px -12px #0009; } .big:active { transform: none; box-shadow: none; }
 
@@ -39,6 +39,18 @@
 .part .dare { color: #fff; } .part .made-of { font-size: 0.9375rem; } .part.last { min-height: 125svh; }
 .part .shot { display: none; } .stage[data-scene="none"] .part .shot { display: block; position: absolute; right: var(--side); width: 46%; height: auto; margin-top: calc(-50svh - 15vw); border-radius: 4px; }
 .stage[data-scene="none"] .part { min-height: 100svh; }
+
+/* The drawer: folders lean back until one is pulled out. */
+.work { background: var(--mint); padding-block: clamp(4.5rem, 10vw, 9rem); overflow-x: clip; }
+.drawer { margin-top: clamp(2.5rem, 5vw, 4.5rem); perspective: 1700px; perspective-origin: 50% 0; interpolate-size: allow-keywords; }
+.drawer details { position: relative; background: #fff; box-shadow: 0 -10px 22px -18px #0b1f19b0, inset 0 1px 0 var(--edge); transform-origin: 50% 100%; transform: rotateX(-24deg); transition: transform 620ms var(--out), margin 620ms var(--out); } .drawer details + details { margin-top: -0.5rem; }
+.drawer details:hover:not([open]), .drawer details:focus-within:not([open]) { transform: rotateX(-8deg) translateY(-10px); } .drawer details[open] { transform: none; z-index: 2; margin-block: 0.75rem 2rem; box-shadow: 0 40px 60px -36px #0b1f19c0, inset 0 1px 0 var(--edge); } .drawer details[open] + details { margin-top: 0; }
+.drawer summary { min-height: clamp(4.75rem, 8vw, 7.25rem); padding: 0.8rem clamp(1.1rem, 3.4vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; list-style: none; } .drawer summary::-webkit-details-marker { display: none; }
+.drawer h3 { font-size: clamp(2.1rem, 6vw, 5.25rem); line-height: 0.95; font-weight: 760; font-stretch: 77%; letter-spacing: -0.012em; transition: font-stretch 420ms var(--out); } .drawer details:is([open], :hover) h3 { font-stretch: 92%; } .drawer summary span { font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.2; font-weight: 560; text-align: right; max-width: 23rem; }
+.drawer details::details-content { height: 0; overflow: clip; transition: height 620ms var(--out), content-visibility 620ms allow-discrete; } .drawer details[open]::details-content { height: auto; }
+.work .all { margin-top: 2.5rem; }
+.inside { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(0.5rem, 2vw, 1.5rem) clamp(1.1rem, 3.4vw, 3rem) clamp(1.75rem, 4vw, 3.5rem); } .inside .drawing { max-height: 24rem; }
+.inside .what { font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.25; font-weight: 640; font-stretch: 90%; } .inside ul { margin-top: 1rem; } .inside li { padding: 0.75rem 0; border-top: 1px solid var(--line); color: var(--soft); } .inside .whose { padding-top: 0.75rem; border-top: 1px solid var(--line); font-weight: 600; font-size: 0.9375rem; }
 
 .jobs { background: var(--desk); padding-block: clamp(4.5rem, 10vw, 9rem); }
 .home .wide > h2 { font-size: clamp(2.5rem, 6.4vw, 6.25rem); line-height: 0.95; font-weight: 760; font-stretch: 78%; letter-spacing: -0.012em; max-width: 12em; }
@@ -86,9 +98,11 @@
   .ask { position: static; width: min(100%, 24rem); margin: 0 auto; } .slip { margin: 0; min-height: 17.5rem; padding: 1.4rem; } .say { grid-template-columns: 1fr 1fr; } .say > p, .say button:only-child { grid-column: 1 / -1; } .noted { min-height: 3.1rem; } .slip .text { font-size: 1.625rem; }
   .part .words { width: auto; max-width: 40rem; min-height: 100svh; align-content: end; padding: 0 0 max(2rem, env(safe-area-inset-bottom)); gap: 0.95rem; } .part h2 { font-size: clamp(2.5rem, 10.6vw, 5rem); }
   .stage[data-scene="none"] .part .shot { position: static; width: 100%; margin: 0 0 3rem; } .stage[data-scene="none"] .part .words { position: static; min-height: 0; padding-top: 4rem; }
+  .inside { grid-template-columns: minmax(0, 1fr); } .inside .drawing { max-width: 22rem; }
   .jobs li, .desk { grid-template-columns: minmax(0, 1fr); } .letter { position: static; min-height: 26rem; }
 }
 @media (max-width: 44rem) {
+  .drawer summary { flex-wrap: wrap; align-content: center; gap: 0.2rem 1rem; } .drawer summary span { text-align: left; max-width: none; width: 100%; font-size: 1rem; }
   .front nav a:not(.cta) { display: none; } .facts dl { grid-template-columns: minmax(0, 1fr); }
   .steps .paper { grid-template-columns: minmax(0, 1fr); min-height: 25rem; } .steps .get { grid-column: 1; } .steps .no { font-size: 6.5rem; }
 }

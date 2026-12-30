@@ -9,7 +9,9 @@ const VIEW: { tilt: number; turn: number; sway: number; scale: number; narrow?: 
   { tilt: 0.06, turn: 0, sway: 0.1, scale: 1, shift: 0, desk: "#0a4246" },
   { tilt: 0.5, turn: -0.5, sway: 0.06, scale: 0.8, shift: -0.55, desk: "#0f4a2e" },
   { tilt: 0.06, turn: -0.5, sway: 0.1, scale: 0.76, narrow: 0.84, shift: -0.2, desk: "#083a37" },
+  { tilt: -0.2, turn: -0.32, sway: 0.3, scale: 0.98, narrow: 0.98, shift: 0, desk: "#0a4246" },
   { tilt: 0.42, turn: -0.55, sway: 0.16, scale: 0.98, shift: 0.1, desk: "#0b4a3b" },
+  { tilt: 0.36, turn: -0.62, sway: 0.2, scale: 0.8, narrow: 0.76, shift: -0.5, desk: "#083a37" },
 ];
 const LENS = 32, FAR = 13;
 const linear = (hex: string) => [1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });

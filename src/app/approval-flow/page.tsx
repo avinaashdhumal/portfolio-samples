@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { Ld, crumbs, page } from "@/seo";
 import { Top } from "@/parts/top";
 import { Builder } from "./builder";
 
-export const metadata: Metadata = { title: "Who has to say yes?", description: "Draw an approval flow and send a request through it. It notices circles, dead ends, and money that goes out without anyone being asked." };
+export const metadata = page({ path: "/approval-flow", title: "Approval workflow builder: who has to say yes?", description: "Draw an approval flow and send a request through it. It notices circles, dead ends, and money that goes out without anyone being asked." });
 
 export default function Page() {
   return (
     <>
       <a className="skip" href="#result">Go to the result</a>
+      <Ld data={crumbs("Approval flow", "/approval-flow")} />
       <Top here="approval-flow" />
       <main>
         <section className="intro">

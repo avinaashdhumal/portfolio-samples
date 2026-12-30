@@ -1,0 +1,12 @@
+/* The pencil drawings: see drawings.tsx. Every rule begins with .drawing, because other parts of the site use short class names too. */
+.drawing { display: block; width: 100%; height: auto; overflow: visible; }
+.drawing path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: pencil 620ms calc(var(--i, 0) * 110ms) var(--out) backwards; } @keyframes pencil { from { stroke-dashoffset: 1; } }
+.drawing path.blue { stroke: var(--blue); stroke-width: 3.6; } .drawing path.white { stroke: #fff; } .drawing .wash { fill: var(--blue-wash); } .drawing :is(rect, circle, path).blue-fill { fill: var(--blue); stroke: none; } .drawing .red-fill { fill: var(--red); } .drawing .fill { fill: #fff; }
+.drawing text { fill: #fff; font: 800 48px/1 var(--font); text-anchor: middle; }
+.drawing .go { offset-rotate: 0deg; animation: draw-travel 4.2s 900ms ease-in-out infinite backwards; } @keyframes draw-travel { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 78% { offset-distance: 100%; opacity: 1; } 90%, 100% { offset-distance: 100%; opacity: 0; } }
+.drawing .key { animation: draw-key 3.6s 1.4s ease-in-out infinite; } @keyframes draw-key { 50% { transform: translateX(-9px); } }
+.drawing .again path { animation: draw-sign 5s 1s ease-in-out infinite backwards; } @keyframes draw-sign { from { stroke-dashoffset: 1; } 32%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
+.drawing .pop { transform-box: fill-box; transform-origin: 0 100%; animation: draw-pop 480ms calc(var(--i, 0) * 260ms) var(--out) backwards; } @keyframes draw-pop { from { opacity: 0; transform: scale(0.5) rotate(-6deg); } }
+.drawing .scan { stroke: var(--blue); stroke-width: 6; animation: draw-scan 3.4s 700ms ease-in-out infinite alternate; } @keyframes draw-scan { to { transform: translateY(222px); } }
+.drawing .cover { transform-box: fill-box; transform-origin: 0 50%; animation: draw-cover 5s calc(900ms + var(--i) * 320ms) var(--out) infinite backwards; } @keyframes draw-cover { from { transform: scaleX(0); } 14%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.drawing .hop { stroke-dasharray: none; animation: draw-hop 2.8s calc(var(--i) * 240ms) ease-in-out infinite; } @keyframes draw-hop { 12% { transform: translateY(-9px); } 24% { transform: none; } }
