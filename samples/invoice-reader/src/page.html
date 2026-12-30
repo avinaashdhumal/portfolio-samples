@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try to fool this invoice reader | Avinash Dhumal</title>
+<meta name="description" content="Change anything on a made-up invoice. The page finds every value again, checks the sums and asks a person when something is not clear.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b4a3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Crect x='6' y='10' width='20' height='12' rx='3' fill='none' stroke='%231c4bd6' stroke-width='3'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#result">Go to the result</a>
+<nav class="sitebar" aria-label="Samples"><a class="me" href="/">Avinash Dhumal</a><span class="made">Sample, made-up data</span><a href="/invoice-reader" aria-current="page">Invoice reader</a><a href="/approval-flow">Approval flow</a><a href="/data-access">Data access</a></nav>
+<main>
+  <section class="intro">
+    <h1>Try to fool this invoice reader</h1>
+    <p>Change any word on the invoice. The reader finds every value again, checks the sums, and asks you when something is not clear.</p>
+  </section>
+
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Choose an invoice" id="tabs"></div>
+    <button type="button" class="back" id="back" hidden>Reset</button>
+    <div class="tricks" role="group" aria-label="Or try a common mistake" id="tricks"></div>
+  </div>
+
+  <div class="desk">
+    <div class="sheet">
+      <div class="paper" id="paper" role="group" aria-label="A made-up invoice you can change"></div>
+      <svg class="marks" id="marks" aria-hidden="true"></svg>
+    </div>
+
+    <div class="result" id="result" tabindex="-1">
+      <h2 id="status" aria-live="polite">Reading the invoice</h2>
+      <div id="questions"></div>
+      <section><h3>What it read</h3><dl class="read" id="read"></dl></section>
+      <section><h3>What it checked</h3><ul class="checks" id="checks"></ul></section>
+    </div>
+    <section class="handover"><h3>What your system would get</h3><div id="entry"></div></section>
+  </div>
+
+  <section class="notes">
+    <div><h2>What really happens here</h2>
+      <p>The page turns every word into text and a place on the paper, the way a PDF reader does. Fixed rules then find the fields, read the numbers in the style of the country and check each sum. No AI model is used, and nothing you type leaves your browser.</p></div>
+    <div><h2>What it does not do</h2>
+      <p>It does not open your own files. Scans need text recognition first, and that step makes its own mistakes. For hundreds of different layouts I would let an AI model read, and keep these same checks and questions behind it. And no reader can know whether you really ordered the goods.</p></div>
+    <div><h2>Who made it</h2>
+      <p>Avinash Dhumal, a developer in Pune, India. I build and repair the hard parts of business web apps: documents, workflow screens and login. If a kind of document costs you hours every week, <a href="/">see how I work</a> or <a href="/#letter">write to me</a>.</p>
+      <p class="small">The companies and goods are made up. The bank accounts are made up or published examples.</p></div>
+  </section>
+</main>
+<nav aria-label="Result"><a class="bar" id="bar" href="#result"></a></nav>
+<noscript><p class="noscript">This demo needs JavaScript. It runs only in your browser.</p></noscript>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

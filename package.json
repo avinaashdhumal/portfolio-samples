@@ -1,0 +1,30 @@
+{
+  "name": "avinash-dhumal-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run sample && next dev",
+    "sample": "node samples/invoice-reader/build.mjs",
+    "build": "npm run sample && next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\" \"samples/invoice-reader/test/*.test.mjs\"",
+    "test:browser": "node test/browser.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@xyflow/react": "^13.1.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
